@@ -25,6 +25,7 @@ import com.google.android.material.color.DynamicColors
 import com.mardous.booming.R
 import com.mardous.booming.util.GeneralTheme
 import com.mardous.booming.util.Preferences
+import com.mardous.booming.util.parseAccentHex
 
 class AppTheme private constructor(
     val id: String,
@@ -59,6 +60,15 @@ class AppTheme private constructor(
                         id = generalTheme,
                         themeRes = themeMode.themeRes,
                         applyDynamicColors = true
+                    )
+                }
+                val accentSeed = parseAccentHex(Preferences.accentColor)
+                if (accentSeed != null) {
+                    return AppTheme(
+                        id = generalTheme,
+                        themeRes = themeMode.themeRes,
+                        applyDynamicColors = true,
+                        seedColor = accentSeed
                     )
                 }
                 if (context is ContextThemeWrapper) {
