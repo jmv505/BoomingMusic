@@ -15,6 +15,7 @@ import androidx.compose.ui.res.colorResource
 import com.mardous.booming.R
 import com.mardous.booming.core.model.player.PlayerColorScheme
 import com.mardous.booming.util.Preferences
+import com.mardous.booming.util.parseAccentHex
 
 private val lightScheme = lightColorScheme(
     primary = primaryLight,
@@ -100,10 +101,15 @@ fun BoomingMusicTheme(
     customFont: Boolean = Preferences.isCustomFont,
     content: @Composable () -> Unit
 ) {
+    val accentSeed = parseAccentHex(Preferences.accentColor)
     var colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
+        accentSeed != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            accentColorScheme(LocalContext.current, if (darkTheme) darkScheme else lightScheme)
         }
 
         darkTheme -> darkScheme
