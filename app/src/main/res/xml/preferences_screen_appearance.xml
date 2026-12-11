@@ -19,6 +19,13 @@
         app:widgetLayout="@layout/preference_switch"
         app:key="material_you"/>
 
+    <Preference
+        app:iconSpaceReserved="true"
+        app:title="@string/accent_color_title"
+        app:persistent="false"
+        app:layout="@layout/list_item_view"
+        app:key="accent_color"/>
+
     <SwitchPreferenceCompat
         app:iconSpaceReserved="true"
         app:title="@string/pure_black_theme_title"

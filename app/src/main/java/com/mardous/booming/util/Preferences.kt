@@ -106,6 +106,9 @@ object Preferences : KoinComponent {
     val isMaterialYouTheme: Boolean
         get() = preferences.getBoolean(MATERIAL_YOU, hasS())
 
+    val accentColor: String
+        get() = preferences.getString(ACCENT_COLOR, "default") ?: "default"
+
     val isCustomFont: Boolean
         get() = preferences.getBoolean(USE_CUSTOM_FONT, true)
 
@@ -538,6 +541,8 @@ interface UpdateSearchMode {
 
 const val BLACK_THEME = "black_theme"
 const val MATERIAL_YOU = "material_you"
+
+const val ACCENT_COLOR = "accent_color"
 const val USE_CUSTOM_FONT = "use_custom_font"
 const val APPBAR_MODE = "appbar_mode"
 const val GENERAL_THEME = "general_theme"

@@ -112,6 +112,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
+import com.mardous.booming.util.ACCENT_COLOR
 
 class AppearancePreferencesFragment : PreferenceScreenFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -247,6 +248,18 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
                     DynamicColors.applyToActivityIfAvailable(activity)
                 }
                 activity.recreate()
+                true
+            }
+        }
+
+        findPreference<Preference>(ACCENT_COLOR)?.apply {
+            summary = accentSummary()
+            setOnPreferenceClickListener {
+                AccentColorDialog.show(requireContext(), Preferences.accentColor) { value ->
+                    preferences.edit().putString(ACCENT_COLOR, value).apply()
+                    summary = accentSummary()
+                    requireActivity().recreate()
+                }
                 true
             }
         }
@@ -541,6 +554,9 @@ open class PreferenceScreenFragment : PreferenceFragmentCompat(),
     private fun restartActivity() {
         activity?.recreate()
     }
+    private fun accentSummary(): String =
+        if (Preferences.accentColor == "default") getString(R.string.accent_color_default)
+        else Preferences.accentColor
 
     override fun onDestroyView() {
         super.onDestroyView()

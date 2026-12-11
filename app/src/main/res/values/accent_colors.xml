@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_color_title" translatable="false">Accent Color</string>
+    <string name="accent_color_custom_title" translatable="false">Custom Hex Code</string>
+    <string name="accent_color_custom_message" translatable="false">Enter a 6-digit hex code, for example #FF5722</string>
+    <string name="accent_color_invalid_hex" translatable="false">Invalid hex code. Use 6 digits, like #FF5722.</string>
+
+    <string-array name="pref_accent_color_entries" translatable="false">
+        <item>Default</item>
+        <item>Teal</item>
+        <item>Pink</item>
+        <item>Orange</item>
+        <item>Purple</item>
+        <item>Green</item>
+        <item>Custom</item>
+    </string-array>
+
+    <string-array name="pref_accent_color_values" translatable="false">
+        <item>default</item>
+        <item>teal</item>
+        <item>pink</item>
+        <item>orange</item>
+        <item>purple</item>
+        <item>green</item>
+        <item>custom</item>
+    </string-array>
+
+    <string name="accent_color_default" translatable="false">Default</string>
+
+    <string name="accent_color_presets_tab" translatable="false">Presets</string>
+
+    <string name="accent_color_custom_tab" translatable="false">Custom</string>
+</resources>
